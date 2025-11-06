@@ -1,0 +1,197 @@
+/* ===== Global Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  transition: background 0.8s ease, color 0.5s ease;
+}
+
+/* ===== Mode Toggle ===== */
+.mode {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+}
+
+.toggle {
+  width: 70px;
+  height: 35px;
+  background: linear-gradient(135deg, #e0e0e0, #ffffff);
+  border-radius: 50px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.5s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.circle {
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+  transition: all 0.5s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Dark mode active */
+.toggle.dark {
+  background: linear-gradient(135deg, #232526, #414345);
+}
+
+.toggle.dark .circle {
+  left: 36px;
+  background: #ffda79;
+  box-shadow: 0 0 15px #ffda79;
+}
+
+/* ===== Cart Count ===== */
+.cartCount {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  background: linear-gradient(135deg, #ff8fab, #ffb6c1);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.cartCount:hover {
+  transform: scale(1.1);
+}
+
+/* ===== Card Container ===== */
+.container {
+  width: 290px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  padding: 20px;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Hover Effect */
+.container:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 60px rgba(255, 182, 193, 0.4);
+}
+
+/* ===== Image Section ===== */
+.img {
+  width: 100%;
+  height: 160px;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  border-radius: 15px;
+}
+
+.container:hover .img img {
+  transform: scale(1.1);
+}
+
+/* ===== Text Section ===== */
+.text h4 {
+  font-size: 20px;
+  margin: 15px 0 5px;
+  color: #444;
+  font-weight: 600;
+}
+
+.text h5 {
+  font-size: 18px;
+  color: #ff69b4;
+  font-weight: 500;
+}
+
+/* ===== Buttons ===== */
+.btn button,
+.remove button {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 10px;
+}
+
+.btn button {
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+.btn button:hover {
+  background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+  transform: scale(1.05);
+  box-shadow: 0 4px 25px rgba(255, 105, 180, 0.5);
+}
+
+.remove button {
+  background: #f8f8f8;
+  color: #555;
+}
+
+.remove button:hover {
+  background: #ffeded;
+  color: #ff4b5c;
+  transform: scale(1.05);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+  }
+  .text h4 {
+    font-size: 18px;
+  }
+  .text h5 {
+    font-size: 16px;
+  }
+  .btn button,
+  .remove button {
+    font-size: 14px;
+  }
+}
